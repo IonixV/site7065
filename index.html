@@ -13,7 +13,8 @@
 <nav>
   <div class="wrap">
     <strong>junkyard bots</strong>
-    <ul>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul id="nav-menu">
       <li><a href="#about">About</a></li>
       <li><a href="#robot">Robot</a></li>
       <li><a href="#season">Season</a></li>
@@ -26,9 +27,8 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="num" aria-hidden="true">7065</div>
     <div class="gears" aria-hidden="true"></div>
-    <h1 aria-label="Junkyard Bots">Junkyard<span>Bots</span></h1>
+    <h1 class="board" aria-label="Junkyard Bots"><span>Junkyard Bots</span></h1>
     <p>FIRST Tech Challenge Team 7065. We build competition robots from whatever we can salvage, rework and make run.</p>
     <a class="btn" href="#robot">See our robot</a>
     <a class="btn ghost" href="#sponsors">Support the team</a>
@@ -60,9 +60,9 @@
 
 <section id="robot" class="band">
   <div class="wrap robot">
-    <div class="photo"><img src="ziptie.JPG" style="width:600px"></div>
+    <div class="photo"><img src="ziptie.JPG"></div>
     <div>
-      <img src="Ziptie.png" style="height: 200px;">
+      <img class="robot-logo" src="Ziptie.png">
       <p>Ziptie is our humble little robot based off the GoBuilda Starterbot. Featuring a mecanum drivetrain, it features high manueverbility while having style points! Paired with on-the-fly adjustable autos, it makes for a pretty powerful robot. It also features a impressive shotblocker, with proven sigificant effect at competition.</p>
       <a class="btn" href="#contact">Ask us about it</a>
     </div>
@@ -147,20 +147,28 @@
   <div class="wrap">
     <h2>Sponsors</h2>
     <p class="lede">Sponsors pay for parts, travel and registration. Thank you to everyone who backs the team.</p>
-    <div class="tiers">
-      <div class="tier t-platinum"><h3>Platinum</h3><ul>
-        <li>Handyman Welding, LLC</li><li>Conlin Foundations Inc</li><li>North Branch Lions Club</li><li>North Branch Masonic Lodge #312</li><li>Vanco Steel, Inc.</li><li>Newland Surveying LLC</li><li>Essential Necessities LLC &amp; The Rock Shop</li><li>Smith Insurance Agency</li><li>313 Diecast</li>
-      </ul></div>
-      <div class="tier t-gold"><h3>Gold</h3><ul>
-        <li>ModCo</li>
-      </ul></div>
-      <div class="tier t-silver"><h3>Silver</h3><ul>
-        <li>RB Plumbing LLC</li><li>The Country Market</li><li>Anonymous Donor</li><li>Adamic Farms</li><li>DB Fiber Communications</li><li>K&amp;M International</li><li>Liebler Agency</li><li>Animal Healthcare of North Branch</li><li>Grondin’s Hair Center</li><li>Van Beaurgard Construction</li>
-      </ul></div>
-      <div class="tier t-bronze"><h3>Bronze</h3><ul>
-        <li>Custom Molds Tool &amp; Die Corp.</li>
-      </ul></div>
-    </div>
+    <ul class="sponsor-grid">
+      <li class="sp sp-platinum"><span class="sp-name">Handyman Welding, LLC</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">Conlin Foundations Inc</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">North Branch Lions Club</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">North Branch Masonic Lodge #312</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">Vanco Steel, Inc.</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">Newland Surveying LLC</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">Essential Necessities LLC &amp; The Rock Shop</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">Smith Insurance Agency</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-platinum"><span class="sp-name">313 Diecast</span><span class="sp-tag">Platinum</span></li>
+      <li class="sp sp-gold"><span class="sp-name">ModCo</span><span class="sp-tag">Gold</span></li>
+      <li class="sp sp-silver"><span class="sp-name">RB Plumbing LLC</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">The Country Market</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">Adamic Farms</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">DB Fiber Communications</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">K&amp;M International</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">Liebler Agency</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">Animal Healthcare of North Branch</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">Grondin’s Hair Center</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-silver"><span class="sp-name">Van Beaurgard Construction</span><span class="sp-tag">Silver</span></li>
+      <li class="sp sp-bronze"><span class="sp-name">Custom Molds Tool &amp; Die Corp.</span><span class="sp-tag">Bronze</span></li>
+    </ul>
   </div>
 </section>
 
@@ -185,28 +193,64 @@
 
 <script>
 (function(){
+  /* Nav shadow on scroll and the link for the section in view. */
+  var nav=document.querySelector('nav'), queued=false;
+  var paint=function(){
+    if(nav) nav.classList.toggle('scrolled',(window.scrollY||0)>8);
+    queued=false;
+  };
+  window.addEventListener('scroll',function(){ if(!queued){ queued=true; requestAnimationFrame(paint); } },{passive:true});
+  window.addEventListener('resize',paint);
+  paint();
+
+  var links={};
+  Array.prototype.forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){ links[a.getAttribute('href').slice(1)]=a; });
+  if(window.IntersectionObserver){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a=links[e.target.id]; if(!a||!e.isIntersecting) return;
+        Object.keys(links).forEach(function(k){ links[k].classList.remove('current'); });
+        a.classList.add('current');
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){ var s=document.getElementById(id); if(s) spy.observe(s); });
+  }
+})();
+
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* Content eases up into place the first time each section is reached. */
+  document.documentElement.classList.add('motion');
+  var targets=[];
+  Array.prototype.forEach.call(document.querySelectorAll('section > .wrap'),function(w){
+    Array.prototype.forEach.call(w.children,function(el){
+      var kids=(el.classList.contains('cols')||el.classList.contains('sponsor-grid'))?Array.prototype.slice.call(el.children):[el];
+      kids.forEach(function(k,i){
+        k.classList.add('reveal');
+        k.style.setProperty('--d',Math.min(i,6)*90+'ms');
+        targets.push(k);
+      });
+    });
+  });
+
+  if(!window.IntersectionObserver){
+    targets.forEach(function(t){ t.classList.add('in'); });
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  targets.forEach(function(t){ io.observe(t); });
+})();
+
+(function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce) return;
-
-  /* Title letters drop in once on load, like parts tipped onto a pile. */
-  var h1=document.querySelector('.hero h1');
-  if(h1){
-    var n=0, rots=[-24,18,-12,30,-18,10,-28,22,-8,16,-20,26,-14];
-    var split=function(node){
-      Array.prototype.slice.call(node.childNodes).forEach(function(c){
-        if(c.nodeType===3){
-          var f=document.createDocumentFragment();
-          c.textContent.split('').forEach(function(ch){
-            var s=document.createElement('span'); s.className='ch'; s.setAttribute('aria-hidden','true');
-            s.style.setProperty('--i',n); s.style.setProperty('--r',rots[n%rots.length]+'deg'); n++;
-            s.textContent=ch; f.appendChild(s);
-          });
-          node.replaceChild(f,c);
-        } else if(c.nodeType===1){ split(c); }
-      });
-    };
-    split(h1);
-  }
 
   /* Two meshed gears in the hero turn with the page scroll. */
   var holder=document.querySelector('.gears');
@@ -273,24 +317,126 @@
   turn();
 })();
 
-/* Any tier with more than 4 names scrolls on its own. Just add or remove <li> items. */
 (function(){
-  var rows=[];
-  document.querySelectorAll('.tier').forEach(function(t){
-    var ul=t.querySelector('ul');
-    if(!ul||ul.children.length<=4) return;
-    var mq=document.createElement('div'); mq.className='mq';
-    var track=document.createElement('div'); track.className='track';
-    if(t.classList.contains('t-silver')) track.style.animationDirection='reverse';
-    ul.parentNode.replaceChild(mq,ul);
-    var copy=ul.cloneNode(true); copy.setAttribute('aria-hidden','true');
-    track.appendChild(ul); track.appendChild(copy); mq.appendChild(track);
-    rows.push(track);
-  });
-  var size=function(){rows.forEach(function(tr){tr.style.setProperty('--dur',Math.max(20,tr.firstChild.offsetWidth/60)+'s');});};
-  size(); window.addEventListener('resize',size);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size);
+  /* Hero board: a wall of 7065 tiles. One locks, then letters spread out
+     from it until the tile grid spells JUNKYARD / BOTS. */
+  var h1=document.querySelector('.hero h1.board');
+  if(!h1) return;
+
+  var ROWS=4, word1='JUNKYARD', word2='BOTS';
+  var narrow=window.matchMedia('(max-width:639px)');
+  var cells=[], letterCells=[];
+
+  var show=function(cell){
+    cell.classList.add('on');
+    cell.querySelector('.ltr').textContent=cell.dataset.letter;
+  };
+
+  /* Eight tiles across on phones keeps the letters big enough to read;
+     twelve across on wider screens gives the wall some breathing room. */
+  var build=function(cols){
+    var marks={}, frag=document.createDocumentFragment();
+    var start1=Math.floor((cols-word1.length)/2), start2=Math.floor((cols-word2.length)/2);
+    for(var a=0;a<word1.length;a++) marks['1,'+(start1+a)]=word1.charAt(a);
+    for(var b=0;b<word2.length;b++) marks['2,'+(start2+b)]=word2.charAt(b);
+    cells=[]; letterCells=[];
+    for(var r=0;r<ROWS;r++){
+      for(var c=0;c<cols;c++){
+        var cell=document.createElement('div');
+        cell.className='cell';
+        cell.setAttribute('aria-hidden','true');
+        var num=document.createElement('span'); num.className='num'; num.textContent='7065';
+        var ltr=document.createElement('span'); ltr.className='ltr';
+        cell.appendChild(num); cell.appendChild(ltr);
+        var ch=marks[r+','+c];
+        if(ch){ cell.dataset.letter=ch; letterCells.push(cell); }
+        cells.push(cell); frag.appendChild(cell);
+      }
+    }
+    h1.textContent='';
+    h1.style.setProperty('--cols',cols);
+    h1.appendChild(frag);
+  };
+
+  build(narrow.matches?8:12);
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    letterCells.forEach(show);
+    return;
+  }
+
+  var focus=letterCells[Math.floor(Math.random()*letterCells.length)];
+  var code=function(){ return String(1000+Math.floor(Math.random()*9000)); };
+  var stopped=false;
+  /* Uneven rhythm, so the flicker reads as interference rather than a metronome. */
+  var blink=function(){
+    if(stopped) return;
+    for(var k=0;k<Math.round(cells.length*.4);k++){
+      var cell=cells[Math.floor(Math.random()*cells.length)];
+      if(cell===focus||cell.classList.contains('on')) continue;
+      cell.firstChild.textContent=code();
+    }
+    setTimeout(blink,70+Math.random()*50);
+  };
+  blink();
+
+  /* One tile locks and glows while the rest carry on blinking... */
+  setTimeout(function(){
+    focus.classList.add('focus');
+    focus.firstChild.textContent='7065';
+    /* ...then the letters take over, spreading out from that tile. */
+    setTimeout(function(){
+      stopped=true;
+      focus.classList.remove('focus');
+      show(focus);
+      /* Numbers drift back to 7065 in a loose wave instead of every tile
+         snapping over in the same frame. */
+      cells.slice().sort(function(){ return Math.random()-.5; }).forEach(function(el,i){
+        if(el===focus||el.classList.contains('on')) return;
+        setTimeout(function(){
+          el.firstChild.textContent='7065';
+          el.classList.add('settle');
+          setTimeout(function(){ el.classList.remove('settle'); },640);
+        },i*12);
+      });
+      letterCells.filter(function(el){ return el!==focus; }).forEach(function(el,i){
+        setTimeout(function(){ show(el); },120+i*70);
+      });
+    },560);
+  },1150);
+
+  /* Crossing the breakpoint rebuilds the board straight to its finished
+     state, so rotating or resizing never leaves half a name showing. */
+  var relayout=function(){
+    stopped=true;
+    build(narrow.matches?8:12);
+    letterCells.forEach(show);
+  };
+  if(narrow.addEventListener) narrow.addEventListener('change',relayout);
+  else if(narrow.addListener) narrow.addListener(relayout);
 })();
+
+(function(){
+  /* Fold-out menu: only active below the 600px breakpoint. */
+  var nav=document.querySelector('nav'), btn=document.querySelector('.nav-toggle');
+  if(!nav||!btn) return;
+  document.documentElement.classList.add('js');
+  var set=function(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  };
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('open')); });
+  nav.addEventListener('click',function(e){
+    var link=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(link) set(false);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  var wide=window.matchMedia('(min-width:601px)');
+  var reset=function(){ if(wide.matches) set(false); };
+  if(wide.addEventListener) wide.addEventListener('change',reset);
+  else if(wide.addListener) wide.addListener(reset);
+})();
+
 </script>
 </body>
 </html>

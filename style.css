@@ -28,14 +28,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   color:var(--on-green);padding:4.5rem 0 4rem;overflow:hidden}
 .hero .wrap{position:relative}
 .hero h1{font-weight:900;font-size:clamp(3.6rem,13vw,9rem);text-transform:uppercase}
-.hero h1 span{display:block;color:var(--lime)}
-.hero .num{position:absolute;right:1.25rem;top:-1.5rem;font:900 clamp(7rem,28vw,18rem)/1 "Big Shoulders Display",Impact,sans-serif;color:rgba(140,209,71,.14);pointer-events:none;user-select:none}
+.hero h1>span{display:block;color:var(--lime)}
 .hero p{max-width:34rem;font-size:1.2rem;margin:1.5rem 0 2rem;position:relative}
 .btn{display:inline-block;background:var(--lime);color:#0F2A15;font-weight:600;padding:.8rem 1.4rem;border-radius:4px;text-decoration:none}
 .btn:hover{background:#A4E063}
 .btn.ghost{background:transparent;color:var(--on-green);border:2px solid var(--lime);margin-left:.5rem}
-.btn{transition:transform .08s}
-.btn:active{transform:translateY(2px)}
 .hero h1{position:relative;z-index:1}
 .hero .btn{position:relative;z-index:1}
 .gears{position:absolute;right:calc(-2rem - max(0px,(100vw - 1040px)/2));bottom:-9rem;width:min(52vw,400px);color:rgba(140,209,71,.22);pointer-events:none;z-index:0}
@@ -49,8 +46,6 @@ section>.wrap{position:relative;z-index:1}
 .deco.tr{top:-70px;right:-70px}
 .deco.bl{bottom:-70px;left:-70px}
 .deco.br{bottom:-70px;right:-70px}
-.hero h1 .ch{display:inline-block;animation:drop .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*55ms + 150ms)}
-@keyframes drop{from{transform:translateY(-140%) rotate(var(--r));opacity:0}to{transform:none;opacity:1}}
 section{padding:4rem 0}
 h2{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--green);margin-bottom:1.25rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
@@ -83,23 +78,6 @@ h2{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--green);margin-bottom:1.25rem}
 .sponsors.marquee .s{flex:0 0 200px}
 .sponsors.marquee:hover .track,.sponsors.marquee:focus-within .track{animation-play-state:paused}
 @keyframes sponsor-scroll{to{transform:translateX(-50%)}}
-.tiers{margin-top:1rem}
-.tier{padding:1.5rem 0;border-top:1px solid rgba(242,248,236,.35)}
-.tier h3{font:600 .85rem "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,248,236,.8);margin-bottom:.75rem}
-.tier ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 2rem}
-.tier li{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.05}
-.t-platinum li{font-size:2.6rem}
-.t-gold li{font-size:2rem}
-.t-silver li{font-size:1.5rem}
-.t-bronze li{font-size:1.15rem}
-.tier .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tier .track{display:flex;width:max-content;animation:tier-scroll var(--dur,40s) linear infinite}
-.tier .mq ul{flex-wrap:nowrap;flex-shrink:0;gap:0 2rem;padding-right:2rem}
-.tier .mq li{white-space:nowrap}
-.tier .mq:hover .track{animation-play-state:paused}
-@keyframes tier-scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.tier .track{animation:none}.tier .mq{overflow-x:auto}.tier .mq ul[aria-hidden]{display:none}}
-@media (max-width:760px){.t-platinum li{font-size:2rem}.t-gold li{font-size:1.7rem}}
 footer{background:var(--green-deep);color:var(--on-green);padding:2.5rem 0}
 footer a{color:var(--lime)}
 @media (max-width:760px){
@@ -109,5 +87,131 @@ footer a{color:var(--lime)}
   .hero{padding-top:3rem}
   .gears{bottom:-5rem}
 }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.hero h1 .ch{animation:none}.gears{display:none}.sponsors.marquee{overflow-x:auto}.sponsors .track{animation:none}.sponsors .group[aria-hidden]{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.gears{display:none}.sponsors.marquee{overflow-x:auto}.sponsors .track{animation:none}.sponsors .group[aria-hidden]{display:none}}
 .lede{max-width:60ch;margin-top:0}
+
+/* ---------- Visual flair ---------- */
+/* Nav: lift on scroll, sliding underline on links, active section marked. */
+nav{transition:box-shadow .35s ease}
+nav.scrolled{box-shadow:0 14px 32px -18px rgba(0,0,0,.8)}
+nav ul a{position:relative;transition:color .2s ease}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+nav ul a:hover::after,nav ul a.current::after{transform:scaleX(1)}
+nav strong{text-shadow:0 0 24px rgba(140,209,71,.45)}
+
+/* Hero: one soft lime glow behind the title, otherwise left clean. */
+.hero{position:relative;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 14px,rgba(0,0,0,.12) 14px 28px),
+  radial-gradient(70% 90% at 15% 0%,rgba(140,209,71,.16),transparent 70%),
+  var(--green-deep)}
+/* Hero board: a grid of 7065 tiles that resolves into the team name. */
+.hero h1.board{display:grid;grid-template-columns:repeat(var(--cols,12),1fr);gap:clamp(2px,.45vw,5px);width:100%;margin-bottom:1.9rem;font-weight:900}
+.hero h1.board .cell{position:relative;aspect-ratio:1;container-type:inline-size;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(140,209,71,.32);background:rgba(0,0,0,.26);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.hero h1.board .num,.hero h1.board .ltr{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1}
+.hero h1.board .num{font-size:30cqw;letter-spacing:-.03em;color:rgba(242,248,236,.5);transition:color .2s ease}
+.hero h1.board .ltr{position:absolute;inset:0;display:grid;place-items:center;font-size:78cqw;font-weight:900;color:var(--lime);opacity:0;transform:scale(.5) rotate(-8deg);text-shadow:0 0 26px rgba(140,209,71,.45)}
+.hero h1.board .cell.on{border-color:var(--lime);background:rgba(140,209,71,.16);box-shadow:inset 0 0 26px rgba(140,209,71,.28)}
+.hero h1.board .cell.on .num{opacity:0}
+.hero h1.board .cell.on .ltr{opacity:1;transform:none;transition:opacity .26s ease,transform .34s cubic-bezier(.2,1.5,.4,1)}
+.hero h1.board .cell.focus{border-color:var(--lime);background:rgba(140,209,71,.3);box-shadow:0 0 0 3px rgba(140,209,71,.45),0 0 30px rgba(140,209,71,.6)}
+.hero h1.board .cell.focus .num{color:var(--lime)}
+.hero h1.board .cell.settle{border-color:rgba(140,209,71,.55);background:rgba(140,209,71,.08)}
+.hero h1.board .cell.settle .num{color:rgba(242,248,236,.92);transition:color .55s ease}
+@media (prefers-reduced-motion: reduce){.hero h1.board .cell.on .ltr{transition:none;transform:none}}
+.facts b{flex:none}
+.facts span{overflow-wrap:anywhere}
+
+/* ---------- Small screens ---------- */
+/* Hamburger only exists on mobile; hidden above the breakpoint. */
+.nav-toggle{display:none;appearance:none;background:transparent;border:2px solid rgba(242,248,236,.45);border-radius:4px;width:42px;height:34px;padding:0;cursor:pointer;place-items:center;align-content:center;gap:5px;color:var(--on-green)}
+.nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .18s ease}
+nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .nav-toggle span:nth-child(2){opacity:0}
+nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem)}
+@media (max-width:600px){
+  section{padding:3rem 0}
+  .hero{padding:2.5rem 0 3rem}
+  .hero h1.board{margin-bottom:1.4rem}
+  .hero p{font-size:1.08rem;margin:1.2rem 0 1.6rem}
+  .hero .btn{display:block;width:max-content;max-width:100%}
+  .hero .btn+.btn{margin:.6rem 0 0}
+  nav .wrap{padding-top:.6rem;padding-bottom:.6rem}
+  html.js .nav-toggle{display:grid}
+  html.js nav ul{display:none;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;margin:.55rem 0 0;padding:.2rem 0 0;border-top:1px solid rgba(242,248,236,.28)}
+  html.js nav.open ul{display:flex}
+  nav ul li{border-bottom:1px solid rgba(242,248,236,.14)}
+  nav ul li:last-child{border-bottom:0}
+  nav ul a{display:block;padding:.7rem .2rem;font-size:1rem;white-space:normal}
+  nav ul a::after{display:none}
+  .nav-toggle:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .robot-logo{height:100px}
+  .photo{box-shadow:8px 8px 0 rgba(0,0,0,.22),0 18px 30px -20px rgba(0,0,0,.5)}
+  .sp-name{font-size:1.2rem}
+  .sp-platinum .sp-name{font-size:1.6rem}
+}
+
+/* Buttons: the lift and gloss sweep animate in on hover; moving off the
+   button resets instantly, because no transition lives on the base state. */
+.btn{position:relative;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(0,0,0,.22);transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover::after{transform:translateX(130%);transition:transform .6s ease}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+/* Section headings get a graduated rule underneath. */
+h2::after{content:"";display:block;width:3.5rem;height:5px;margin-top:.6rem;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--lime))}
+.band h2::after,.awards h2::after{background:linear-gradient(90deg,var(--lime),transparent)}
+
+/* Panels: float on hover with a lime bar sliding in underneath. */
+.panel{position:relative;overflow:hidden;transition:transform .28s ease,box-shadow .28s ease}
+.panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--green),var(--lime));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel:hover{transform:translateY(-4px);box-shadow:0 22px 34px -22px rgba(15,58,30,.5)}
+.panel:hover::after{transform:scaleX(1)}
+
+/* Robot photo: solid frame, offset shadow, slow zoom on hover. */
+.photo{position:relative;overflow:hidden;padding:0;place-items:stretch;border:3px solid var(--on-green);background:rgba(0,0,0,.18);box-shadow:14px 14px 0 rgba(0,0,0,.22),0 26px 44px -22px rgba(0,0,0,.55)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.photo:hover img{transform:scale(1.04)}
+.robot-logo{display:block;height:clamp(110px,16vw,190px);width:auto;max-width:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+
+/* Band texture. */
+.band{background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 45%),radial-gradient(90% 130% at 100% 0%,rgba(140,209,71,.22),transparent 62%),var(--green)}
+
+/* Sponsors: one adaptive card grid, each tier with its own accent and weight. */
+.sponsor-grid{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.85rem}
+.sp{--tier:#D6E2D2;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;min-height:6.5rem;padding:1rem 1.1rem;border:1px solid rgba(242,248,236,.26);background:rgba(0,0,0,.16);color:var(--on-green);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease}
+.sp::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--tier);transform:scaleX(.16);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sp-name{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:700;font-size:1.3rem;line-height:1.05;letter-spacing:.01em;transition:color .25s ease,text-shadow .25s ease}
+.sp-tag{font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,248,236,.55);transition:color .25s ease}
+.sp:hover{transform:translateY(-4px);border-color:var(--tier);background:rgba(255,255,255,.12);box-shadow:0 20px 34px -22px rgba(0,0,0,.8)}
+.sp:hover::before{transform:scaleX(1)}
+.sp:hover .sp-name{color:#fff}
+.sp:hover .sp-tag{color:var(--tier)}
+.sp-platinum{--tier:var(--lime);grid-column:span 2;min-height:8rem;padding:1.3rem 1.5rem;border-width:2px;border-color:rgba(140,209,71,.5)}
+.sp-platinum .sp-name{font-size:1.85rem}
+.sp-platinum:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 26px 40px -24px rgba(140,209,71,.7)}
+.sp-platinum:hover .sp-name{text-shadow:0 0 26px rgba(140,209,71,.6)}
+.sp-gold{--tier:#E7C14A}
+.sp-gold .sp-name{font-size:1.55rem}
+.sp-gold:hover{box-shadow:0 20px 34px -22px rgba(231,193,74,.55)}
+.sp-silver{--tier:#D6E2D2}
+.sp-silver .sp-name{font-size:1.25rem}
+.sp-bronze{--tier:#C08050}
+.sp-bronze .sp-name{font-size:1.05rem}
+.sp-bronze .sp-tag{color:rgba(224,180,140,.7)}
+@media (max-width:620px){.sp-platinum{grid-column:auto;min-height:7rem}.sp-platinum .sp-name{font-size:1.6rem}}
+@media (prefers-reduced-motion: reduce){.sp:hover{transform:none}}
+
+/* Footer gets a lime hairline along its top edge. */
+footer{position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--green),var(--lime),var(--green))}
+
+/* Scroll-reveal (added by script, only when motion is allowed). */
+html.motion .reveal{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+html.motion .reveal.in{opacity:1;translate:none}
+
+@media (prefers-reduced-motion: reduce){
+  html.motion .reveal{opacity:1;translate:none;transition:none}
+  .panel:hover,.btn:hover{transform:none}
+}
